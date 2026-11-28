@@ -71,8 +71,12 @@
 - [ ] Banco Inter: CNAB 400.
 - [x] QR Code Pix (Bolepix) no PDF (23/11/2026, branch `banco-inter-api`).
   - `Boleto.setPixCopiaECola(texto)`. O QR é gerado com o ZXing 3.5.4 (Apache 2.0), porque o OpenPDF 1.4 não gera QR.
-  - Campo novo `txtFcQrCodePix` (66 x 66 pt) nos dois templates de boleto, à direita do código de barras: x=345, y=27
-    (sem sacador avalista) e y=19 (com sacador avalista). Foi acrescentado no PDF por programa
+  - Campo novo `txtFcQrCodePix` (60 x 60 pt; era 66 e cobria o rótulo "Autenticação Mecânica", corrigido em
+    28/11/2026) nos dois templates de boleto, à direita do código de barras: x=345, y=27 (sem sacador avalista) e y=19
+    (com sacador avalista). Foi acrescentado no PDF por programa
     (`local\AdicionarCampoQrPix.java`); os `.odt` de origem não têm o campo.
   - Núcleo: **744 testes, 0 falhas, 6 ignorados**. O QR dentro do PDF foi lido de volta com o texto exato.
-- [ ] CI no GitHub Actions.
+- [ ] CI no GitHub Actions: `maven.yml` pronto (Java 11 e 25, os dois módulos), **ainda sem execução no GitHub**.
+- [ ] Vitrine pública (branch `preparar-vitrine`, 28/11/2026): README reescrito, com os exemplos compilados e os de
+  núcleo executados; imagem `doc\imgs\exemplo-boleto-pix.png` (código de barras e QR borrados). Enviada no PR 5.
+  Falta o merge dos PRs 1 a 5 e a configuração no GitHub. Textos em `..\vitrine-github\`.

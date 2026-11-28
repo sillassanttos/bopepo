@@ -38,6 +38,12 @@ Bopepo Changelog
  * Exemplos do README que não rodavam (CPF/CNPJ inválidos, nosso número do BB).
  * `BoletoCobranca.parametroBancario` descartava o valor quando ele vinha como texto
    (o parâmetro ficava nulo).
+ * O QR Code Pix cobria o rótulo "Autenticação Mecânica" nos dois modelos de boleto;
+   o campo passou de 66 para 60 pontos.
+ * README reescrito, com os exemplos de remessa e de retorno corrigidos (o de remessa
+   não compilava).
+ * GitHub Actions: testes dos dois módulos em push e pull request; a publicação no
+   Maven Central só roda no repositório de origem.
 
 
 0.2.3 (2014/02/01) main release GitHub
