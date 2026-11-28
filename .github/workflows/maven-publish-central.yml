@@ -11,6 +11,8 @@ on:
 jobs:
   build:
 
+    # A publicação é do projeto de origem: num fork não há credenciais e a release falharia.
+    if: github.repository == 'braully/bopepo'
     runs-on: ubuntu-latest
     permissions:
       contents: read
