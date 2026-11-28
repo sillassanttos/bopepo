@@ -1,90 +1,90 @@
 # Bopepo Cobrança
 
-Este projeto é um fork feito por Braully Rocha da Silva,
-do projeto JRimum Bopepo: http://www.jrimum.org
-com os seguintes objetivos:
+[![Java CI](https://github.com/sillassanttos/bopepo/actions/workflows/maven.yml/badge.svg)](https://github.com/sillassanttos/bopepo/actions/workflows/maven.yml)
+[![Licença Apache 2.0](https://img.shields.io/badge/licen%C3%A7a-Apache%202.0-blue.svg)](LICENSE)
+![Java 11+](https://img.shields.io/badge/Java-11%2B-orange.svg)
 
+Biblioteca Java para **boletos bancários**: PDF, linha digitável, código de barras, **boleto com Pix (Bolepix)** e
+arquivos de remessa e retorno CNAB.
 
-# Objetivos desse fork
+> **English summary:** Java library for Brazilian bank slips (*boleto*): PDF rendering, digitable line, barcode, Pix QR
+> code and CNAB 240/400 files. This fork replaces iText 5 (AGPL) with OpenPDF (LGPL/MPL) and adds Banco Inter support,
+> including a client for its billing API.
 
-- Unificado das bibliotecas do projeto JRimum (concluído)
-- Atualizar dependências: Java 11 e itextpdf5 (concluído)
-- Refatorar pacotes reduzindo a quantidade em unidades maiores e coesas (concluído)
-- Biblioteca pra gerar boletos, arquivos de remessa e retorno  (concluído)
-- Façade para facilitar o uso da biblioteca (concluído)
-- Disponiblizar uma versão estável no repositorio maven central (concluído)
+Este repositório é um fork de [`braully/bopepo`](https://github.com/braully/bopepo), mantido por **Braully Rocha da
+Silva**, que por sua vez continua o projeto **JRimum Bopepo**. O mérito da biblioteca é dos autores originais (veja os
+[créditos](#créditos-e-histórico)).
 
-## Suporte:
+![Ficha de compensação de um boleto de demonstração com QR Code Pix](doc/imgs/exemplo-boleto-pix.png)
 
-Boleto Registrado:
-- Banco do Brasil
-- Bradesco
-- Caixa
-- Itau
-- Santander
-- Sicredi
+<sub>Boleto de demonstração, com dados fictícios. O código de barras e o QR Code foram borrados de propósito.</sub>
 
-Remessa de boleto Layout CNAB 240:
+## O que este fork acrescenta
 
-- Febraban Cnab 240 - versão 5.0 (https://portal.febraban.org.br/pagina/3053/33/pt-br/layout-240)
-- Banco do Brasil Cnab  240 - 2019 (https://www.bb.com.br/docs/pub/emp/empl/dwn/CNAB240SegPQRSTY.pdf)
-- Bradesco Cnab 400 - versão 15 por @EdsonIsaac (https://banco.bradesco/assets/pessoajuridica/pdf/4008-524-0121-layout-cobranca-versao-portugues.pdf)
-- Caixa Cnag 240 - por @EdsonIsaac http://www.caixa.gov.br/Downloads/cobranca-caixa/Manual_de_Leiaute_de_Arquivo_Eletronico_CNAB_240.pdf
+| Mudança | Para que serve |
+|---|---|
+| **OpenPDF 1.4.2** no lugar do iText 5 | Sai a licença AGPL e entra LGPL/MPL, compatível com sistemas de código fechado |
+| **Banco Inter (077)** | Campo livre completo, conferido contra a linha digitável de um boleto emitido pelo banco |
+| **QR Code Pix no PDF** | `boleto.setPixCopiaECola(...)` imprime o QR Code à direita do código de barras |
+| **[`bpp-cobranca-inter`](bpp-cobranca-inter/README.md)** | Cliente da API Cobrança v3 do Inter: emitir, consultar, cancelar, PDF e webhook |
+| **Build reproduzível** | Versões fixas de dependências e compilação com `release 11` |
+| **Correções** | Parâmetro bancário em texto na fachada, testes de imagem do PDF reativados e exemplos deste README |
 
-- Itaú - Febraban Cnab 240 (necessário fazer personalizações especificas do banco)
-- Santander - Febraban Cnab 240 (necessário fazer personalizações especificas do banco)
-- Sicredi - Febraban Cnab 240 (necessário fazer personalizações especificas do banco)
+A lista completa está no [CHANGELOG](CHANGELOG.md).
 
-Retorno de boletos CNAB 240:
+> [!IMPORTANT]
+> O cliente da API do Inter foi testado **somente com respostas gravadas**, no formato da especificação oficial. Ele
+> **ainda não foi executado no sandbox nem em produção**. Teste no sandbox antes de usar. Relatos são bem-vindos.
 
-- Febraban Cnab 240 - versão 5.0 (https://portal.febraban.org.br/pagina/3053/33/pt-br/layout-240)
-- Banco do Brasil Cnab  240 - 2019 (https://www.bb.com.br/docs/pub/emp/empl/dwn/CNAB240SegPQRSTY.pdf)
-- Bradesco Cnab 400 - versão 15 by @EdsonIsaac (https://banco.bradesco/assets/pessoajuridica/pdf/4008-524-0121-layout-cobranca-versao-portugues.pdf)
-- Caixa Cnag 240 - by @EdsonIsaac http://www.caixa.gov.br/Downloads/cobranca-caixa/Manual_de_Leiaute_de_Arquivo_Eletronico_CNAB_240.pdf
-- Itau - Febraban Cnab 240 (necessário fazer personalizações especificas do banco)
-- Santander - Febraban Cnab 240 (necessário fazer personalizações especificas do banco)
-- Sicredi - Febraban Cnab 240 (necessário fazer personalizações especificas do banco)
+## Instalação
 
+Precisa de JDK 11 ou superior e Maven. O build foi conferido com JDK 25 e Maven 3.6.3.
 
-## Instalação e compilação
+```bash
+git clone https://github.com/sillassanttos/bopepo.git
+cd bopepo
+mvn clean install
 
-Baixa e compilar a biblioteca:
-```
-$ git clone https://github.com/braully/bopepo.git
-
-$ cd bopepo
-
-$ ./sh/compile.sh 
+# opcional: cliente da API do Banco Inter
+mvn -f bpp-cobranca-inter/pom.xml clean install
 ```
 
-## Artefato do Maven Central
-
-O ultimo artefato estavel está no maven central pode ser encontrado em:
-```xml
-<dependency>
-        <groupId>io.github.braully</groupId>
-        <artifactId>bpp-cobranca</artifactId>
-        <version>1.0.5</version>
-</dependency>
-```
-
-O ultimo artefato com as ultimas mudanças mas ainda em evolução
+Depois, no `pom.xml` do seu projeto:
 
 ```xml
 <dependency>
-        <groupId>io.github.braully</groupId>
-        <artifactId>bpp-cobranca</artifactId>
-        <version>2.0.1</version>
+    <groupId>io.github.braully</groupId>
+    <artifactId>bpp-cobranca</artifactId>
+    <version>2.0.2-SNAPSHOT</version>
 </dependency>
 ```
 
-# Exemplos
+> As mudanças deste fork **não estão no Maven Central**. Os artefatos publicados lá (como o `2.0.1`) são os do projeto
+> `braully/bopepo`.
 
-Vejamos a seguir alguns exemplos de uso da biblioteca.
+## Bancos e layouts
 
-## Boleto simples
+Todo boleto precisa ser **registrado no banco**, por API ou por arquivo de remessa. Gerar o PDF não registra a cobrança.
 
-Como criar um boleto simples:
+Boleto registrado: Banco do Brasil, Bradesco, Caixa, Itaú, Santander e Sicredi. No **Inter**, o registro é feito pela API
+(módulo `bpp-cobranca-inter`). Outros bancos estão em `org.jrimum.bopepo.BancosSuportados`; confira a situação de cada um
+antes de usar.
+
+| Layout de cobrança | Remessa | Retorno | Observação |
+|---|:---:|:---:|---|
+| Febraban CNAB 240, versão 5.0 | ✔ | ✔ | [Padrão](https://portal.febraban.org.br/pagina/3053/33/pt-br/layout-240) |
+| Banco do Brasil CNAB 240 | ✔ | ✔ | [Manual](https://www.bb.com.br/docs/pub/emp/empl/dwn/CNAB240SegPQRSTY.pdf) |
+| Caixa CNAB 240 | ✔ | ✔ | Por @EdsonIsaac, [manual](http://www.caixa.gov.br/Downloads/cobranca-caixa/Manual_de_Leiaute_de_Arquivo_Eletronico_CNAB_240.pdf) |
+| Bradesco CNAB 400 | ✔ | ✔ | Por @EdsonIsaac, [manual](https://banco.bradesco/assets/pessoajuridica/pdf/4008-524-0121-layout-cobranca-versao-portugues.pdf) |
+| Itaú CNAB 240 | ✔ | ✔ | Baseado no Febraban; precisa de ajustes do banco |
+| Santander CNAB 240 | ✔ | ✔ | Baseado no Febraban; precisa de ajustes do banco |
+| Sicredi CNAB 240 | ✔ | ✔ | Baseado no Febraban; precisa de ajustes do banco |
+
+## Exemplos
+
+Todos os dados são fictícios, e os boletos gerados não podem ser pagos.
+
+### Boleto simples
 
 ```java
 import com.github.braully.boleto.BoletoCobranca;
@@ -94,69 +94,130 @@ public class ExemploBoletoSimples {
 
     public static void main(String... args) {
         BoletoCobranca boleto = new BoletoCobranca();
-        boleto.sacado("Sacado da Silva Sauro").sacadoCpf("1");
-        boleto.banco("1").agencia("1").conta("1");
-        boleto.cedente("Cedente da Silva Sauro").cedenteCnpj("1");
-        boleto.carteira("1");
+        boleto.sacado("Pagador de Demonstração").sacadoCpf("111.444.777-35");
+        boleto.cedente("Beneficiário de Demonstração").cedenteCnpj("11.222.333/0001-81");
+        boleto.banco("1").agencia("1").conta("1").carteira("1");
         boleto.numeroDocumento("1")
                 .nossoNumero("1234567890")
-                .valor(100.23).dataVencimento("01/01/2019");
+                .valor(100.23).dataVencimento("15/12/2026");
 
         boleto.gerarLinhaDigitavel();
-        BoletoViewer create = BoletoViewer.create(boleto);
-        create.getPdfAsFile("./target/teste.pdf");
+        System.out.println(boleto.getLinhaDigitavel().write());
+        BoletoViewer.create(boleto).getPdfAsFile("boleto.pdf");
     }
 }
 ```
 
-## Boleto Exemplo Real
+### Banco do Brasil
 
-Exemplo de um boleto do Banco do brasil,
-convênio de cobrança 1234567 (7 posições), agência 8888-8, 
-carteira 17 (boleto registrado), 
-nosso número com 14 posições, 
-gerado pelo cedente no valor de R$ 100,23 e vencimento para 01/01/2019.:
+Convênio de 7 posições, agência 8888-8, carteira 17 e nosso número com 17 posições. Confira a regra no manual do banco.
 
 ```java
 import com.github.braully.boleto.BoletoCobranca;
 import org.jrimum.bopepo.view.BoletoViewer;
 
-public class ExemploBoletoSimples {
+public class ExemploBoletoBancoDoBrasil {
 
     public static void main(String... args) {
         BoletoCobranca boleto = new BoletoCobranca();
-        boleto.sacado("Sacado da Silva Sauro").sacadoCpf("1");
-        boleto.banco("1") //Banco do Brasil
-            .agencia("8888-8")//Agência com digito
-            .conta("1234567")//Código do convênio
-            ;
-        boleto.cedente("Cedente da Silva Sauro").cedenteCnpj("1");
-        boleto.carteira("1");
-        boleto.numeroDocumento("1")//Número do documento (opcional)
-                //Nosso número com 14 posições verificar regra no manual do banco,
-                // precisa ser único
-                .nossoNumero("12345670000001")
-                .valor(100.23).dataVencimento("01/01/2019");
+        boleto.sacado("Pagador de Demonstração").sacadoCpf("111.444.777-35");
+        boleto.cedente("Beneficiário de Demonstração").cedenteCnpj("11.222.333/0001-81");
+        boleto.banco("1")          // Banco do Brasil
+                .agencia("8888-8") // agência com dígito
+                .conta("1234567")  // código do convênio (7 posições)
+                .carteira("17");   // cobrança registrada
+        boleto.numeroDocumento("1")
+                // nosso número com 17 posições (convênio + 10), único por boleto
+                .nossoNumero("12345670000000001")
+                .valor(100.23).dataVencimento("15/12/2026");
 
         boleto.gerarLinhaDigitavel();
-        BoletoViewer create = BoletoViewer.create(boleto);
-        create.getPdfAsFile("./target/teste.pdf");
+        System.out.println(boleto.getLinhaDigitavel().write());
+        BoletoViewer.create(boleto).getPdfAsFile("boleto-bb.pdf");
     }
 }
 ```
 
-Um boleto de teste seria criado dentro da pasta target com o nome teste.pdf. Esse boleto contem dados fictícios e não pode ser pago.
+![Boleto de exemplo do Banco do Brasil](doc/imgs/exemplo-boleto-bb.png)
 
+### Banco Inter com QR Code Pix
 
-![](doc/imgs/exemplo-boleto-bb.png)  
+O "Pix copia e cola" é devolvido pelo banco no registro da cobrança. A biblioteca desenha o QR Code a partir dele.
 
+```java
+import com.github.braully.boleto.BoletoCobranca;
+import org.jrimum.bopepo.parametro.ParametroBancoInter;
+import org.jrimum.bopepo.view.BoletoViewer;
 
+public class ExemploBoletoInterPix {
 
-### Remessa de boleto CNAB 240
+    public static void main(String... args) {
+        BoletoCobranca boleto = new BoletoCobranca();
+        boleto.sacado("Pagador de Demonstração").sacadoCpf("111.444.777-35");
+        boleto.cedente("Beneficiário de Demonstração").cedenteCnpj("11.222.333/0001-81");
+        boleto.banco("077").agencia("1-9").conta("123456789-0").carteira("112")
+                // número da operação informado pelo Inter (não é a conta corrente)
+                .parametroBancario(ParametroBancoInter.NUMERO_DA_OPERACAO, "1234567");
+        boleto.nossoNumero("1234567890") // sem o dígito: a biblioteca calcula
+                .valor(150.00).dataVencimento("15/12/2026");
 
-Um arquivo de remessa de boletos de cobrança contem um ou mais lotes de boletos. Cada lote pode conter um ou mais boletos.
+        // "Pix copia e cola" devolvido pelo banco; este texto é fictício e não paga nada
+        boleto.setPixCopiaECola("00020101021226870014br.gov.bcb.pix2565qrcode.exemplo.invalido/pix/v2/cobv/demo"
+                + "5204000053039865406150.005802BR5925BENEFICIARIO DE DEMONSTRA6014CIDADE EXEMPLO62070503***6304ABCD");
 
-Nesse exemplo simples iremos criar um arquivo de remessa com apenas um lote de boletos e dois boletos fictício.
+        boleto.gerarLinhaDigitavel();
+        System.out.println(boleto.getLinhaDigitavel().write());
+        BoletoViewer.create(boleto).getPdfAsFile("boleto-inter-pix.pdf");
+    }
+}
+```
+
+### Banco Inter pela API
+
+Precisa das credenciais e do certificado da sua conta, **fora do repositório**. Veja o
+[README do módulo](bpp-cobranca-inter/README.md).
+
+```java
+import com.github.braully.boleto.inter.*;
+import java.math.BigDecimal;
+import java.nio.file.Paths;
+import java.time.Duration;
+import java.time.LocalDate;
+import org.jrimum.bopepo.Boleto;
+import org.jrimum.bopepo.view.BoletoViewer;
+import org.jrimum.domkee.banco.Cedente;
+import org.jrimum.domkee.banco.NumeroDaConta;
+
+public class ExemploInterApi {
+
+    public static void main(String... args) throws Exception {
+        CertificadoInter cert = CertificadoInter.dePem(
+                Paths.get("local/inter/app.crt"), Paths.get("local/inter/app.key"));
+
+        ClienteInterCobranca inter = ClienteInterCobranca.builder(AmbienteInter.SANDBOX)
+                .credenciais(System.getenv("INTER_CLIENT_ID"), System.getenv("INTER_CLIENT_SECRET"))
+                .certificado(cert)
+                .build();
+
+        NovaCobrancaInter nova = new NovaCobrancaInter("PED-1001", new BigDecimal("150.00"), LocalDate.of(2026, 12, 15))
+                .pagador(PessoaInter.de("111.444.777-35", "Pagador de Demonstração")
+                        .endereco("Rua Exemplo", "100", "Centro", "Cidade Exemplo", "MG", "30000-000"));
+
+        CobrancaInter cobranca = inter.emitirEAguardar(nova, Duration.ofSeconds(30));
+
+        // PDF desenhado pelo Bopepo, com o QR Code Pix
+        Boleto boleto = BoletoInter.paraBoleto(cobranca,
+                new Cedente("Beneficiário de Demonstração", "11.222.333/0001-81"),
+                new NumeroDaConta(123456789, "0"));
+        new BoletoViewer(boleto).getPdfAsFile("boleto.pdf");
+
+        // ou o PDF do próprio banco
+        byte[] pdfDoBanco = inter.pdf(cobranca.getCodigoSolicitacao());
+    }
+}
+```
+
+### Remessa CNAB 240
 
 ```java
 import com.github.braully.boleto.LayoutsSuportados;
@@ -164,268 +225,170 @@ import com.github.braully.boleto.RemessaArquivo;
 import java.util.Date;
 import org.jrimum.utilix.DateFormat;
 
+public class ExemploRemessa {
 
-public class ExemploRemessaSimles {
+    public static void main(String... args) {
         RemessaArquivo remessa = new RemessaArquivo(LayoutsSuportados.LAYOUT_BB_CNAB240_COBRANCA_REMESSA);
-        //Cabeçalho do arquivo de remessa: obrigatório
+
+        // cabeçalho do arquivo (obrigatório)
         remessa.addNovoCabecalho()
                 .sequencialArquivo(1)
                 .dataGeracao(new Date()).setVal("horaGeracao", new Date())
-                .banco("0", "Banco").cedente("ACME S.A LTDA.", "1")
+                .banco("0", "Banco").cedente("Empresa de Demonstracao", "1")
                 .convenio("1", "1", "1", "1")
                 .carteira("00");
-        //Cabeçalho do lote: obrigatório
+
+        // cabeçalho do lote (obrigatório)
         remessa.addNovoCabecalhoLote()
-                .operacao("R")//Operação de remessa
-                .servico(1)//Cobrança
-                .forma(1)//Crédito em Conta Corrente
-                .banco("0", "Banco")
-                .cedente("ACME S.A LTDA.", "1")
+                .operacao("R") // remessa
+                .servico(1)    // cobrança
+                .forma(1)      // crédito em conta
+                .banco("0", "Banco").cedente("Empresa de Demonstracao", "1")
                 .convenio("1", "1", "1", "1")
-                .carteira("00");;
-
-        int contadorRegistroLote = 1;
-        //Detalhes do boleto #1  
-        // Boleto emitido pela empresa ACME S.A. ltada
-        // Para o cliente: Fulano de Tal cpf: 000.000.000-00
-        // Valor R$ 0,01 com vencimento na data de 13/12/2024
-        remessa.addNovoDetalheSegmentoP()
-                //Dados da cobrança
-                .valor(1)
-                .valorDesconto(0).valorAcrescimo(0)//opcionais
-                .dataGeracao(new Date())
-                //.dataVencimento(new Date())
-                .dataVencimento(DateFormat.DDMMYYYY_B.parse("13/12/2024"))
-                .numeroDocumento(1).nossoNumero(1)
-                //Dados da Empresa ACM S.A. LTDA
-                .banco("0", "Banco")
-                .cedente("ACME S.A LTDA.", "1")
-                .convenio("1", "1", "1", "1")
-                //.sequencialRegistro(1)
-                .sequencialRegistro(contadorRegistroLote++)
                 .carteira("00");
 
-        remessa.addNovoDetalheSegmentoQ()
-                //Dados do cliente
-                .sacado("Fulano de Tal", "00000000000")
-                .banco("0", "Banco")
-                .cedente("ACME S.A LTDA.", "1")
-                .convenio("1", "1", "1", "1")
-                //.sequencialRegistro(2)
-                .sequencialRegistro(contadorRegistroLote++)
-                .carteira("00");
-
-        //Detalhes do boleto #2 Boleto emitido pela empresa ACME S.A. ltada
-        // Para o cliente: Ciclano de Tal cpf: 11111111111
-        // Valor R$ 2,50 com vencimento na data de hoje
+        // um título: segmento P (cobrança) e segmento Q (pagador)
         remessa.addNovoDetalheSegmentoP()
                 .valor(2.50)
-                .valorDesconto(0).valorAcrescimo(0)//opcionais
+                .valorDesconto(0).valorAcrescimo(0) // opcionais
                 .dataGeracao(new Date())
-                .dataVencimento(new Date())
-                .numeroDocumento(2).nossoNumero(2)
-                .banco("0", "Banco")
-                .cedente("ACME S.A LTDA.", "1")
+                .dataVencimento(DateFormat.DDMMYYYY_B.parse("15/12/2026"))
+                .numeroDocumento(1).nossoNumero(1)
+                .banco("0", "Banco").cedente("Empresa de Demonstracao", "1")
                 .convenio("1", "1", "1", "1")
-                //.sequencialRegistro(3)
-                .sequencialRegistro(contadorRegistroLote++)
-                .carteira("00");
-        //Detalhes do boleto #2
-        remessa.addNovoDetalheSegmentoQ()
-                .sacado("Ciclano de Tal", "11111111111")
-                .banco("0", "Banco")
-                .cedente("ACME S.A LTDA.", "1")
-                .convenio("1", "1", "1", "1")
-                //.sequencialRegistro(4)
-                .sequencialRegistro(contadorRegistroLote++)
+                .sequencialRegistro(1)
                 .carteira("00");
 
-        //Rodapé do lote: obrigatório
+        remessa.addNovoDetalheSegmentoQ()
+                .sacado("Pagador de Demonstracao", "11144477735")
+                .banco("0", "Banco").cedente("Empresa de Demonstracao", "1")
+                .convenio("1", "1", "1", "1")
+                .sequencialRegistro(2)
+                .carteira("00");
+
+        // rodapé do lote (obrigatório)
         remessa.addNovoRodapeLote()
                 .quantidadeRegistros(2)
                 .valorTotalRegistros(1)
-                .banco("0", "Banco")
-                .cedente("ACME S.A LTDA.", "1")
+                .banco("0", "Banco").cedente("Empresa de Demonstracao", "1")
                 .convenio("1", "1", "1", "1")
                 .carteira("00");
 
-        //Rodapé do arquivo de remessa: obrigatório
+        // rodapé do arquivo (obrigatório)
         remessa.addNovoRodape()
                 .quantidadeRegistros(1)
                 .valorTotalRegistros(1)
                 .setVal("codigoRetorno", "1")
-                .banco("0", "Banco").cedente("ACME S.A LTDA.", "1")
+                .banco("0", "Banco").cedente("Empresa de Demonstracao", "1")
                 .convenio("1", "1", "1", "1")
                 .carteira("00");
 
-        String remessaStr = remessa.render();
-        System.out.println(remessaStr);
+        System.out.println(remessa.render());
     }
 }
 ```
 
-Abaixo a saída esperada para essa remessa criada.
+Saída (as datas de geração mudam a cada execução):
 
-
-```txt
-00000000         200000000000001000000001001400000  00000100000000000011ACME S.A LTDA.                BANCO                                   10707202302055600000110300000                                                                     
-00000011R01  060 2000000000000001000000001001400000  00000100000000000011ACME S.A LTDA.                                                                                                0000000000000000                                         
-0000001300001P 01000001000000000000111                   111220000000000000011312202400000000000000100000002N070720233000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000300000009           
-0000001300002Q 011000000000000000FULANO DE TAL                                                                                  00000000                 0000000000000000                                        00000000000000000000000        
-0000001300003P 01000001000000000000112                   11122000000000000002070720230000000000002.500000002N070720233000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000300000009           
-0000001300004Q 011000011111111111CICLANO DE TAL                                                                                 00000000                 0000000000000000                                        00000000000000000000000        
+```text
+00000000         200000000000001000000001001400000  00000100000000000011EMPRESA DE DEMONSTRACAO       BANCO                                   12811202605333300000110300000                                                                     
+00000011R01  060 2000000000000001000000001001400000  00000100000000000011EMPRESA DE DEMONSTRACAO                                                                                       0000000000000000                                         
+0000001300001P 01000001000000000000111                   11122000000000000001151220260000000000002.500000002N281120263000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000300000009           
+0000001300002Q 011000011144477735PAGADOR DE DEMONSTRACAO                                                                        00000000                 0000000000000000                                        00000000000000000000000        
 00000015         000002000000000000000001000000000000000000000000                                                                                                                                                                               
 00099999         000001000001000000                                                                                                                                                                                                             
-                                                   
 ```
 
-### Ler um arquivo de retorno de boleto CNAB 240:
+### Retorno CNAB 240
 
-O código abaixo mostra como ler um arquivo de retorno de boleto CNAB 240. Normalmente compatível com todos os bancos, porém existem personalizações possíveis para cada banco. Favor conferir a documentação do banco para maiores detalhes. A versão do layout também podem apresentar diferenças, porém o código abaixo é compatível com a versão 5.0 do layout.
+Use o layout do seu banco. A versão do layout também pode mudar os campos: confira a documentação.
 
 ```java
 import com.github.braully.boleto.LayoutsSuportados;
 import com.github.braully.boleto.RetornoArquivo;
 import com.github.braully.boleto.TituloArquivo;
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.io.IOException;
-import java.util.ArrayList;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.List;
 
-public class ExemploProcessamentoArquivoRetorno {
+public class ExemploRetorno {
 
-    public static void main(String... args) throws FileNotFoundException, IOException {
+    public static void main(String... args) throws IOException {
+        // arquivo de retorno fornecido pelo banco
+        List<String> linhas = Files.readAllLines(Paths.get(args[0]), StandardCharsets.ISO_8859_1);
+        linhas.removeIf(String::isBlank); // uma linha em branco no fim faz a leitura falhar
 
-        BufferedReader leitorArquivo = new 
-        //Arquivo de retorno fornecido pelo banco
-        BufferedReader(new FileReader("RETORNO001.txt"));
-
-        List<String> linhasLidas = new ArrayList<>();
-        String linha = null;
-        while (null != (linha = leitorArquivo.readLine())) {
-            linhasLidas.add(linha);
-        }
-
-        // Layout de arquivo de retorno
         RetornoArquivo retorno = new RetornoArquivo(LayoutsSuportados.LAYOUT_FEBRABAN_CNAB240);
-        // Parse do arquivo lido no layout LAYOUT_FEBRABAN_CNAB240
-        retorno.parse(linhasLidas);
+        retorno.parse(linhas);
 
-        System.out.println("Detalhes as Titulos: ");
-
-        List<TituloArquivo> titulos = retorno.detalhesAsTitulos();
-        //Titulos encontrados no arquivo de retorno
-        // E principais dados disponiveis
-        for (TituloArquivo titulo : titulos) {
-            String segmento = titulo.segmento();
-            String numeroDocumento = titulo.numeroDocumento();
-            String nossoNumero = titulo.nossoNumero();
-            String valorPagamento = titulo.valorPagamento();
-            String valorLiquido = titulo.valorLiquido();
-            String dataOcorrencia = titulo.dataOcorrencia();
-            String movimentoCodigo = titulo.movimentoCodigo();
-            String rejeicoes = titulo.rejeicoes();
-            String valorTarifaCustas = titulo.valorTarifaCustas();
-
-            // Print dos dados
-            System.out.println("Campos: {segmento=" + segmento + " numeroDocumento=" + numeroDocumento);
-            System.out.println("\tnossoNumero=" + nossoNumero + " valorPagamento=" + valorPagamento);
-            System.out.println("\tvalorLiquido=" + valorLiquido + " dataOcorrencia=" + dataOcorrencia);
-            System.out.println("\tmovimentoCodigo=" + movimentoCodigo + " rejeicoes=" + rejeicoes);
-            System.out.println("\tvalorTarifaCustas=" + valorTarifaCustas + " rejeicoes=" + valorTarifaCustas + "}");
+        for (TituloArquivo titulo : retorno.detalhesAsTitulos()) {
+            System.out.println("segmento=" + titulo.segmento()
+                    + " nossoNumero=" + titulo.nossoNumero()
+                    + " movimento=" + titulo.movimentoCodigo()
+                    + " valorPago=" + titulo.valorPagamento()
+                    + " rejeicoes=" + titulo.rejeicoes());
         }
     }
 }
 ```
 
-
-### Criar um novo layout de remessa ou de retorno
+### Layout próprio de remessa ou retorno
 
 ```java
 import com.github.braully.boleto.TagLayout;
-import static com.github.braully.boleto.TagLayout.TagCreator.*;
 import java.text.SimpleDateFormat;
+import static com.github.braully.boleto.TagLayout.TagCreator.tag;
 
-public class ExemploLayoutSimples {
+public class ExemploLayout {
 
-    /*
-     * Ver exemplo mais detalhado em:
-     * com.github.braully.boleto.LayoutsSuportados._LAYOUT_FEBRABAN_CNAB240
-     */
+    // exemplo completo: o layout FEBRABAN CNAB 240 em com.github.braully.boleto.LayoutsSuportados
     public static void main(String... args) {
         TagLayout arquivo = tag("arquivo");
         arquivo.with(
                 tag("cabecalho").with(
-                        //a linha de cabeçalho será ignorada
-                        tag("branco").length(240)
-                ),
+                        tag("branco").length(240)),
                 tag("detalhe").with(
                         tag("codigoBanco").length(3),
-                        //Val é usado para setar um campo literal fixo: espaçoes em branco, codigos, literais e etc
-                        tag("branco").val("  "),
+                        tag("branco").val("  "),                   // literal fixo
                         tag("codigoMoeda").val("09"),
-                        //As tags com id são importantes pra determinar o tipo da linha no layout de retorno
-                        tag("codigoRegistro").length(1).id(true),
+                        tag("codigoRegistro").length(1).id(true),  // identifica o tipo da linha
                         tag("segmento").id(true).value("D"),
-                        //Alguns campos podemo precisar de formatação ou parser personalizado, exemplo data
-                        tag("dataVencimento").length(8).format(new SimpleDateFormat("ddMMyyyy"))
-                ),
+                        tag("dataVencimento").length(8).format(new SimpleDateFormat("ddMMyyyy"))),
                 tag("rodape").with(
-                        //a linha de rodape será ignorada
-                        tag("branco").length(240)
-                )
-        );
+                        tag("branco").length(240)));
 
-        //
         System.out.println(arquivo);
     }
 }
 ```
 
+## Como contribuir
 
-# Referências
+Faça um fork, altere, crie o teste e envie um pull request. Antes, rode:
 
-- Curso online de boleto com bopepo: https://t2ti.com/curso/video/java/bopepo/
-- Grupo de discussão: https://groups.google.com/g/jrimum-community
-- Documentação original: http://web.archive.org/web/20210731153836/http://jrimum.org/bopepo/
+```bash
+mvn clean install
+mvn -f bpp-cobranca-inter/pom.xml test
+```
 
-# Principais alterações desse fork
+Nunca envie credenciais, certificados nem dados de pessoas ou empresas reais.
 
-O Projeto Original Jrimum bobepo possui três branches de desenvolvimento e alguns projetos relacionados.
-Acredito que é a biblioteca java livre mais completa disponivel, porém a muito os desenvolvedores originais não atualizam o projeto.
+## Créditos e histórico
 
-Com a grande demanda surgida com a obrigatoriedade de boletos registrados e alguns projetos legados. Decidi fazer um fork e atualizar o projeto. Primeiramente foi unificado as branches e feito um merge no master, tornando novamente a linha principal de desenvolvimento. Após isso unificar os projetos e os pacotes envolvidos tentando dar mais clareza e organização ao projeto.
+- **JRimum Bopepo**, projeto original: Gilmar P. S. L., Misael Barreto, Rômulo Augusto e colaboradores.
+- **[`braully/bopepo`](https://github.com/braully/bopepo)**: Braully Rocha da Silva unificou as branches e os projetos
+  `bopepo`, `domkee`, `utilix`, `vallia`, `texgit`, `texgit-febraban`, `helio` e `litio`, reduziu os pacotes, criou a
+  fachada, atualizou a biblioteca para Java 11 e publicou no Maven Central.
+- **Este fork**: as mudanças listadas em [O que este fork acrescenta](#o-que-este-fork-acrescenta).
 
-Ainda é um trabalho em andamento, mas já é possível utilizar o projeto para gerar boletos registrados, ler arquivos de retorno e remessas de boleto. E com o tempo irei atualizar a documentação e os exemplos.
-Foi adicionado uma versão no maven central, pra facilitar a utilização do projeto.
+Referências:
 
-Qualquer contribuição é bem vinda, favor fazer um fork, alterar, criar o teste e enviar um pull request.
+- [Curso em vídeo de boleto com Bopepo](https://t2ti.com/curso/video/java/bopepo/)
+- [Grupo de discussão jrimum-community](https://groups.google.com/g/jrimum-community)
+- [Documentação original (Web Archive)](http://web.archive.org/web/20210731153836/http://jrimum.org/bopepo/)
 
+## Licença
 
-Merge das branches e projetos:
-
-- 'helio'
-- 'litio' 
-- 'bopepo' 
-- 'domkee' 
-- 'utilix' 
-- 'vallia' 
-- 'texgit'
-- 'texgit-febraban'
-
-Concentrar todas as classes nos pacotes:
-
-- com.github.braully.boleto
-- org.jrimum
-- org.jrimum.bopepo
-- org.jrimum.bopepo.campolivre
-- org.jrimum.bopepo.parametro
-- org.jrimum.bopepo.pdf
-- org.jrimum.bopepo.view
-- org.jrimum.bopepo.banco
-- org.jrimum.domkee.pessoa
-- org.jrimum.domkee.banco
-- org.jrimum.utilix
-- org.jrimum.valia
+[Apache License 2.0](LICENSE).
