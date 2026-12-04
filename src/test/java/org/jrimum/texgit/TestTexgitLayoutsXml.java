@@ -3,15 +3,20 @@ package org.jrimum.texgit;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 import java.io.File;
 import java.io.InputStream;
+import java.math.BigDecimal;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
+import java.util.Collection;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.junit.Test;
 
@@ -95,5 +100,89 @@ public class TestTexgitLayoutsXml {
         assertEquals(Integer.valueOf(1), headerLido.getValue("NumeroSequencialRetorno"));
         assertEquals("EMPRESA DE DEMONSTRACAO", headerLido.<String>getValue("NomeDaEmpresa").trim());
         assertEquals(data, headerLido.getValue("DataDoCredito"));
+    }
+
+    /**
+     * Campos numéricos sem {@code padding} saíam com espaços à direita ("12  ") e não voltavam na leitura.
+     * Grava valores curtos em cada campo corrigido dos layouts do Itaú e confere a releitura.
+     */
+    @Test
+    public void camposNumericosDoItauCompletamComZerosEVoltamNaLeitura() throws Exception {
+        Map<String, Object> titulo = new LinkedHashMap<>();
+        titulo.put("Agencia", 12);
+        titulo.put("Conta", 345);
+        titulo.put("DacConta", 6);
+        titulo.put("NossoNumero", 678);
+        titulo.put("NumCarteira", 9);
+        titulo.put("NossoNumeroComDigito", 6781);
+        titulo.put("DacNossoNumero", 1);
+        titulo.put("CodInstrucaoCancelada", 1);
+        String linha = confereReleitura("LayoutItauCNAB400Retorno", "TransacaoTitulo", titulo);
+        assertEquals("0012", linha.substring(17, 21));
+
+        Map<String, Object> trailler = new LinkedHashMap<>();
+        trailler.put("QtdTitulosCobSimples", 3);
+        trailler.put("QtdTitulosCobVinculada", 4);
+        trailler.put("QtdTitulosCobEscritural", 5);
+        confereReleitura("LayoutItauCNAB400Retorno", "Trailler", trailler);
+
+        Map<String, Object> envio = new LinkedHashMap<>();
+        envio.put("NumeroInscricao", 12345);
+        envio.put("DacConta", 6);
+        envio.put("InstrucaoAlegacao", 1);
+        envio.put("NossoNumeroComDigito", 123);
+        envio.put("NrCarteira", 9);
+        envio.put("CepSacado", 1001000);
+        envio.put("Prazo", 5);
+        // Só gravação: o layout de envio declara campos de texto longos como CHARACTER (ex.: Brancos1, de 4
+        // posições), que a leitura do texgit recusa. É um layout de remessa, feito para ser gravado.
+        IRecord registroEnvio = abreLayout("LayoutItauCNAB400Envio").createRecord("TransacaoTitulo");
+        envio.forEach(registroEnvio::setValue);
+        linha = registroEnvio.write();
+        assertEquals(400, linha.length());
+        assertEquals("CodigoInscricao (valor fixo 02)", "02", linha.substring(1, 3));
+        assertEquals("NumeroInscricao", "00000000012345", linha.substring(3, 17));
+        assertTrue("CEP com zero à esquerda", linha.contains("01001000"));
+
+        Map<String, Object> valores = new LinkedHashMap<>();
+        valores.put("ValorTitulo", new BigDecimal("10.00"));
+        valores.put("ValorPago", new BigDecimal("1.50"));
+        confereReleitura("leiaute_retorno_itau_400", "TransacaoTitulo", valores);
+    }
+
+    private static IFlatFile<IRecord> abreLayout(String nome) throws Exception {
+        try (InputStream xml = TestTexgitLayoutsXml.class
+                .getResourceAsStream("/layouts/" + nome + ".txg.xml")) {
+            assertNotNull(nome, xml);
+            return Texgit.createFlatFile(xml);
+        }
+    }
+
+    private static String confereReleitura(String layout, String registro, Map<String, Object> valores)
+            throws Exception {
+        IRecord gravado = abreLayout(layout).createRecord(registro);
+        valores.forEach(gravado::setValue);
+        String linha = gravado.write();
+        assertEquals(layout + "/" + registro, 400, linha.length());
+
+        IFlatFile<IRecord> lido = abreLayout(layout);
+        lido.read(Arrays.asList(linha));
+        Collection<IRecord> registros = lido.getRecords(registro);
+        IRecord relido = registros != null && !registros.isEmpty()
+                ? registros.iterator().next()
+                : lido.getRecord(registro);
+        assertNotNull(layout + "/" + registro, relido);
+
+        for (Map.Entry<String, Object> campo : valores.entrySet()) {
+            String onde = layout + "/" + registro + "/" + campo.getKey();
+            Object esperado = campo.getValue();
+            Object obtido = relido.getValue(campo.getKey());
+            if (esperado instanceof BigDecimal) {
+                assertEquals(onde, 0, ((BigDecimal) esperado).compareTo((BigDecimal) obtido));
+            } else {
+                assertEquals(onde, esperado, obtido);
+            }
+        }
+        return linha;
     }
 }

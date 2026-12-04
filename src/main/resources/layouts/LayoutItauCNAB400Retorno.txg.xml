@@ -35,7 +35,7 @@
 					<Field name="Agencia" length="04" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Zeros" length="02" value="00" padding="ZERO_LEFT" />
 					<Field name="Conta" length="05" type="INTEGER" padding="ZERO_LEFT" />
-					<Field name="DacConta" length="01" type="INTEGER" />
+					<Field name="DacConta" length="01" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Brancos1" type="STRING"  length="08" blankAccepted="true" />
 					<Field name="NomeDaEmpresa" length="30" />
 					<Field name="CodigoCompensacao" value="341" length="3" />
@@ -54,17 +54,17 @@
 					<IdType name="IDReg" value="1" length="1" position="1" />
 					<Field name="CodigoInscricao" length="02" value = "02" /><!-- 01 = CPF 02 = CNPJ -->
 					<Field name="NumeroControleDoParticipante" type="STRING" length="14" />
-					<Field name="Agencia" length="4" type="INTEGER" />
+					<Field name="Agencia" length="4" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Zeros" length="2" value="00" />
-					<Field name="Conta" length="5" type="INTEGER" />										
-					<Field name="DacConta" length="1" type="INTEGER" />
+					<Field name="Conta" length="5" type="INTEGER" padding="ZERO_LEFT" />										
+					<Field name="DacConta" length="1" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Brancos1" length="8" type="STRING" blankAccepted="true" />					 
 					<Field name="UsoDaEmpresa" length="25" type="STRING" /> 					
-					<Field name="NossoNumero" length="08" type="INTEGER"  />
+					<Field name="NossoNumero" length="08" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Brancos2" length="12" type="STRING" blankAccepted="true" />
-					<Field name="NumCarteira" length="3" type="INTEGER" />
-					<Field name="NossoNumeroComDigito" length="08" type="INTEGER"  />
-					<Field name="DacNossoNumero" length="1" type="INTEGER"  />
+					<Field name="NumCarteira" length="3" type="INTEGER" padding="ZERO_LEFT" />
+					<Field name="NossoNumeroComDigito" length="08" type="INTEGER" padding="ZERO_LEFT" />
+					<Field name="DacNossoNumero" length="1" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Brancos3" length="13" type="STRING" blankAccepted="true" />
 					<Field name="CodCarteira" length="1" type="CHARACTER" value="I" />																								
 					<Field name="CodigoDeOcorrencia" length="2" type="INTEGER" value="0" padding="ZERO_LEFT" />					
@@ -89,7 +89,7 @@
 					<Field name="BoletoDDA" type="CHARACTER" length="1" />
 					<Field name="Brancos6" length="2" type="STRING" blankAccepted="true" />
 					<Field name="DataDoCredito" length="6" type="DATE" format="DATE_DDMMYY" padding="ZERO_LEFT" blankAccepted="true" />
-					<Field name="CodInstrucaoCancelada" length="4" type="INTEGER" />
+					<Field name="CodInstrucaoCancelada" length="4" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Brancos7" length="6" type="STRING" blankAccepted="true" />
 					<Field name="Zeros" length="13" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="NomeSacado" length="30" type="STRING" />
@@ -107,15 +107,15 @@
 					<Field name="CodigoServico" length="2" value="01"/>
 					<Field name="CodigoBanco" length="3" value="341" />
 					<Field name="Brancos" length="10" type="STRING" blankAccepted="true" />
-					<Field name="QtdTitulosCobSimples" length="8" type="INTEGER" />
+					<Field name="QtdTitulosCobSimples" length="8" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="VlrTotalCobSimples" type="BIGDECIMAL" length="14" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="AvisoBancarioCobSimples" type="STRING" length="08"/>
 					<Field name="Brancos" length="10" type="STRING" blankAccepted="true" />
-					<Field name="QtdTitulosCobVinculada" length="8" type="INTEGER" />
+					<Field name="QtdTitulosCobVinculada" length="8" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="VlrTotalCobVinculada" type="BIGDECIMAL" length="14" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="AvisoBancarioCobVinculada" type="STRING" length="08"/>
 					<Field name="Brancos" length="90" type="STRING" blankAccepted="true" />
-					<Field name="QtdTitulosCobEscritural" length="8" type="INTEGER" />
+					<Field name="QtdTitulosCobEscritural" length="8" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="VlrTotalCobEscritural" type="BIGDECIMAL" length="14" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="AvisoBancarioCobEscrituraL" type="STRING" length="08"/>					
 					<Field name="NumSeqRetorno" length="5" type="INTEGER" padding="ZERO_LEFT" />					

@@ -37,7 +37,7 @@
 					<Field name="Agencia" length="4" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Zeros" value="00" length="2"  />
 					<Field name="Conta" length="5" type="INTEGER" padding="ZERO_LEFT" />
-					<Field name="DacConta" length="1" type="INTEGER" />
+					<Field name="DacConta" length="1" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Brancos1" length="8" blankAccepted="true"  /><!--Enviar 8 Brancos -->
 					<Field name="NomeEmpresa" length="30" type="CHARACTER" />
 					<Field name="CodigoCompensacao" value="341" length="3" />
@@ -51,18 +51,18 @@
 			<Record name="TransacaoTitulo" repeatable="true">
 				<GroupOfFields>
 					<IdType name="IDReg" value="1" length="1" position="1" />
-					<Field name="CodigoInscricao" length="2" value="02" type="INTEGER" />
-					<Field name="NumeroInscricao" length="14" type="INTEGER"  /><!-- CNPJ EMPRESA -->
+					<Field name="CodigoInscricao" length="2" value="02" type="INTEGER" padding="ZERO_LEFT" />
+					<Field name="NumeroInscricao" length="14" type="INTEGER" padding="ZERO_LEFT" /><!-- CNPJ EMPRESA -->
 					<Field name="Agencia" length="4" padding="ZERO_LEFT" type="INTEGER" />
 					<Field name="Zeros" value="00" length="2"  />
 					<Field name="Conta" length="5" type="INTEGER" padding="ZERO_LEFT" />
-					<Field name="DacConta" length="1" type="INTEGER" />
+					<Field name="DacConta" length="1" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Brancos1" length="4" type="CHARACTER"  /><!--Enviar 4 Brancos -->										
-					<Field name="InstrucaoAlegacao" length="4" type="INTEGER" /> 
+					<Field name="InstrucaoAlegacao" length="4" type="INTEGER" padding="ZERO_LEFT" /> 
 					<Field name="UsoDaEmpresa" length="25" type="CHARACTER" /> 
-					<Field name="NossoNumeroComDigito" length="8" type="INTEGER" />
+					<Field name="NossoNumeroComDigito" length="8" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="QtdMoeda" length="13" type="BIGDECIMAL" value="0" format="DECIMAL_DD" padding="ZERO_LEFT" />					
-					<Field name="NrCarteira" length="3" type="INTEGER" />
+					<Field name="NrCarteira" length="3" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="UsoDoBanco" length="21" type="CHARACTER" />
 					<Field name="CodigoCarteira" length="1" type="CHARACTER" value="I" />					
 					<Field name="CodigoDeOcorrencia" length="2" type="INTEGER" padding="ZERO_LEFT" />
@@ -87,13 +87,13 @@
 					<Field name="Brancos2" length="10" type="CHARACTER"  /><!--Enviar 10 Brancos -->
 					<Field name="LogradouroSacado" length="40" type="CHARACTER"  />										
 					<Field name="BairroSacado" length="12" type="CHARACTER"  />
-					<Field name="CepSacado" length="8" type="INTEGER"  />
+					<Field name="CepSacado" length="8" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Cidade" length="15" type="CHARACTER"  />
 					<Field name="Estado" length="2" type="CHARACTER"  />
 					<Field name="SacadorAvalista" length="30" type="CHARACTER"  />
 					<Field name="Brancos3" length="4" type="CHARACTER"  /><!--Enviar 4 Brancos -->										
 					<Field name="DataDeMora" length="6" type="DATE" format="DATE_DDMMYY" padding="ZERO_LEFT" />
-					<Field name="Prazo" length="2" type="INTEGER"  />
+					<Field name="Prazo" length="2" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Brancos4" length="1" type="CHARACTER"  /><!--Enviar 1 Branco -->													
 					<Field name="NumeroSequencialRegistro" type="INTEGER" length="6" padding="ZERO_LEFT" />
 				</GroupOfFields>
