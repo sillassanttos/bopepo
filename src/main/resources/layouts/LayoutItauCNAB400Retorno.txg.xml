@@ -43,7 +43,7 @@
 					<Field name="DataGravacaoArquivo" length="6" type="DATE" format="DATE_DDMMYY" />
 					<Field name="Densidade" value="00000" length="5" />
 					<Field name="UnidadeDensidade" value="BPI" length="3" />
-					<Field name="NumeroSequencialRetorno" type="INTEGER" length="5" />
+					<Field name="NumeroSequencialRetorno" type="INTEGER" length="5" padding="ZERO_LEFT" />
 					<Field name="DataDoCredito" length="6" type="DATE" format="DATE_DDMMYY" />					
 					<Field name="Brancos1" type="STRING" length="275" />
 					<Field name="NumeroSequencialRegistro" type="INTEGER" length="6" padding="ZERO_LEFT" />

@@ -70,8 +70,8 @@ public class TestTexgitLayoutsXml {
         header.setValue("DacConta", 6);
         header.setValue("NomeDaEmpresa", "EMPRESA DE DEMONSTRACAO");
         header.setValue("DataGravacaoArquivo", data);
-        // 5 dígitos: no layout este campo não tem padding ZERO_LEFT, e "1    " não volta na leitura.
-        header.setValue("NumeroSequencialRetorno", 12345);
+        // Valor curto de propósito: sem padding ZERO_LEFT no layout, saía "1    " e não voltava na leitura.
+        header.setValue("NumeroSequencialRetorno", 1);
         header.setValue("DataDoCredito", data);
         header.setValue("NumeroSequencialRegistro", 1);
 
@@ -91,6 +91,8 @@ public class TestTexgitLayoutsXml {
         assertNotNull(headerLido);
         assertEquals(Integer.valueOf(1234), headerLido.getValue("Agencia"));
         assertEquals(Integer.valueOf(12345), headerLido.getValue("Conta"));
+        assertEquals("00001", linha.substring(108, 113));
+        assertEquals(Integer.valueOf(1), headerLido.getValue("NumeroSequencialRetorno"));
         assertEquals("EMPRESA DE DEMONSTRACAO", headerLido.<String>getValue("NomeDaEmpresa").trim());
         assertEquals(data, headerLido.getValue("DataDoCredito"));
     }
