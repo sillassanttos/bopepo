@@ -52,7 +52,7 @@
 				<GroupOfFields>
 					<IdType name="IDReg" value="1" length="1" position="1" />
 					<Field name="CodigoInscricao" length="2" value="02" type="INTEGER" padding="ZERO_LEFT" />
-					<Field name="NumeroInscricao" length="14" type="INTEGER" padding="ZERO_LEFT" /><!-- CNPJ EMPRESA -->
+					<Field name="NumeroInscricao" length="14" type="LONG" padding="ZERO_LEFT" /><!-- CNPJ EMPRESA -->
 					<Field name="Agencia" length="4" padding="ZERO_LEFT" type="INTEGER" />
 					<Field name="Zeros" value="00" length="2"  />
 					<Field name="Conta" length="5" type="INTEGER" padding="ZERO_LEFT" />
@@ -82,7 +82,7 @@
 					<Field name="IOF_Devido" type="BIGDECIMAL" length="13" value="0" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="AbatimentoConcedido" type="BIGDECIMAL" length="13" value="0" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="TipoInscricaoSacado" length="2" type="INTEGER" padding="ZERO_LEFT" />
-					<Field name="NumeroInscricaoSacado" length="14" type="INTEGER" padding="ZERO_LEFT" />
+					<Field name="NumeroInscricaoSacado" length="14" type="LONG" padding="ZERO_LEFT" />
 					<Field name="NomeSacado" length="30" type="CHARACTER"  />										
 					<Field name="Brancos2" length="10" type="CHARACTER"  /><!--Enviar 10 Brancos -->
 					<Field name="LogradouroSacado" length="40" type="CHARACTER"  />										

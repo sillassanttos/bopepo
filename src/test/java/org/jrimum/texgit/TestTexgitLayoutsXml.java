@@ -150,6 +150,32 @@ public class TestTexgitLayoutsXml {
         confereReleitura("leiaute_retorno_itau_400", "TransacaoTitulo", valores);
     }
 
+    /**
+     * CNPJ e CPF não cabem num {@code INTEGER} (máximo 2.147.483.647). Declarados assim, a leitura do campo
+     * estourava com um número real. Os dois campos de inscrição do envio do Itaú passaram a {@code LONG}.
+     */
+    @Test
+    public void inscricoesDoEnvioDoItauComportamCnpjECpfReais() throws Exception {
+        IRecord registro = abreLayout("LayoutItauCNAB400Envio").createRecord("TransacaoTitulo");
+        // O valor inicial mostra o tipo que o layout declara.
+        assertEquals(Long.valueOf(0), registro.getValue("NumeroInscricao"));
+        assertEquals(Long.valueOf(0), registro.getValue("NumeroInscricaoSacado"));
+
+        registro.setValue("NumeroInscricao", 11222333000181L); // CNPJ fictício de demonstração
+        registro.setValue("TipoInscricaoSacado", 1);
+        registro.setValue("NumeroInscricaoSacado", 11144477735L); // CPF fictício de demonstração
+        String linha = registro.write();
+        assertEquals(400, linha.length());
+        assertEquals("11222333000181", linha.substring(3, 17));
+        assertTrue("CPF do sacado com zeros à esquerda", linha.contains("0100011144477735"));
+
+        // Releitura do campo como o texgit a faz para o tipo LONG (o registro inteiro do envio não é lido;
+        // ver o comentário sobre CHARACTER no teste anterior).
+        FixedField<Long> campo = new FixedField<Long>(Long.valueOf(0), 14);
+        campo.read(linha.substring(3, 17));
+        assertEquals(Long.valueOf(11222333000181L), campo.getValue());
+    }
+
     private static IFlatFile<IRecord> abreLayout(String nome) throws Exception {
         try (InputStream xml = TestTexgitLayoutsXml.class
                 .getResourceAsStream("/layouts/" + nome + ".txg.xml")) {
