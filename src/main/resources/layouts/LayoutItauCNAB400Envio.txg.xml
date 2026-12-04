@@ -39,7 +39,7 @@
 					<Field name="Conta" length="5" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="DacConta" length="1" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Brancos1" length="8" blankAccepted="true"  /><!--Enviar 8 Brancos -->
-					<Field name="NomeEmpresa" length="30" type="CHARACTER" />
+					<Field name="NomeEmpresa" length="30" type="STRING" />
 					<Field name="CodigoCompensacao" value="341" length="3" />
 					<Field name="NomeBanco" value="BANCO ITAU SA" length="15" />
 					<Field name="DataGeracao" length="6" type="DATE" format="DATE_DDMMYY" />
@@ -57,13 +57,13 @@
 					<Field name="Zeros" value="00" length="2"  />
 					<Field name="Conta" length="5" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="DacConta" length="1" type="INTEGER" padding="ZERO_LEFT" />
-					<Field name="Brancos1" length="4" type="CHARACTER"  /><!--Enviar 4 Brancos -->										
+					<Field name="Brancos1" length="4" type="STRING"  /><!--Enviar 4 Brancos -->										
 					<Field name="InstrucaoAlegacao" length="4" type="INTEGER" padding="ZERO_LEFT" /> 
-					<Field name="UsoDaEmpresa" length="25" type="CHARACTER" /> 
+					<Field name="UsoDaEmpresa" length="25" type="STRING" /> 
 					<Field name="NossoNumeroComDigito" length="8" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="QtdMoeda" length="13" type="BIGDECIMAL" value="0" format="DECIMAL_DD" padding="ZERO_LEFT" />					
 					<Field name="NrCarteira" length="3" type="INTEGER" padding="ZERO_LEFT" />
-					<Field name="UsoDoBanco" length="21" type="CHARACTER" />
+					<Field name="UsoDoBanco" length="21" type="STRING" />
 					<Field name="CodigoCarteira" length="1" type="CHARACTER" value="I" />					
 					<Field name="CodigoDeOcorrencia" length="2" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="NumeroDoDocumento" length="10" />
@@ -71,11 +71,11 @@
 					<Field name="Valor" length="13" value="0" format="DECIMAL_DD" padding="ZERO_LEFT" /> 
 					<Field name="CodigoCompensacaoBancoRecebedor" value="341" length="3" padding="ZERO_LEFT" />
 					<Field name="AgenciaCobradora" length="5" value="00000" type="INTEGER" padding="ZERO_LEFT" />
-					<Field name="EspecieDeTitulo" length="2" type="CHARACTER" padding="ZERO_LEFT" />
+					<Field name="EspecieDeTitulo" length="2" type="STRING" padding="ZERO_LEFT" />
 					<Field name="Aceite" length="1" type="CHARACTER" /><!-- A = Aceite N = Não Aceite -->
 					<Field name="Emissao" length="6" type="DATE" format="DATE_DDMMYY" padding="ZERO_LEFT" />
-					<Field name="Instrucao1" length="2" type="CHARACTER" />
-					<Field name="Instrucao2" length="2" type="CHARACTER" />
+					<Field name="Instrucao1" length="2" type="STRING" />
+					<Field name="Instrucao2" length="2" type="STRING" />
 					<Field name="JurosDeMora" type="BIGDECIMAL" length="13" value="0" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="DataDesconto" length="6" type="DATE" format="DATE_DDMMYY" padding="ZERO_LEFT" />
 					<Field name="DescontoConcedido" type="BIGDECIMAL" length="13" value="0" format="DECIMAL_DD" padding="ZERO_LEFT" />
@@ -83,15 +83,15 @@
 					<Field name="AbatimentoConcedido" type="BIGDECIMAL" length="13" value="0" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="TipoInscricaoSacado" length="2" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="NumeroInscricaoSacado" length="14" type="LONG" padding="ZERO_LEFT" />
-					<Field name="NomeSacado" length="30" type="CHARACTER"  />										
-					<Field name="Brancos2" length="10" type="CHARACTER"  /><!--Enviar 10 Brancos -->
-					<Field name="LogradouroSacado" length="40" type="CHARACTER"  />										
-					<Field name="BairroSacado" length="12" type="CHARACTER"  />
+					<Field name="NomeSacado" length="30" type="STRING"  />										
+					<Field name="Brancos2" length="10" type="STRING"  /><!--Enviar 10 Brancos -->
+					<Field name="LogradouroSacado" length="40" type="STRING"  />										
+					<Field name="BairroSacado" length="12" type="STRING"  />
 					<Field name="CepSacado" length="8" type="INTEGER" padding="ZERO_LEFT" />
-					<Field name="Cidade" length="15" type="CHARACTER"  />
-					<Field name="Estado" length="2" type="CHARACTER"  />
-					<Field name="SacadorAvalista" length="30" type="CHARACTER"  />
-					<Field name="Brancos3" length="4" type="CHARACTER"  /><!--Enviar 4 Brancos -->										
+					<Field name="Cidade" length="15" type="STRING"  />
+					<Field name="Estado" length="2" type="STRING"  />
+					<Field name="SacadorAvalista" length="30" type="STRING"  />
+					<Field name="Brancos3" length="4" type="STRING"  /><!--Enviar 4 Brancos -->										
 					<Field name="DataDeMora" length="6" type="DATE" format="DATE_DDMMYY" padding="ZERO_LEFT" />
 					<Field name="Prazo" length="2" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="Brancos4" length="1" type="CHARACTER"  /><!--Enviar 1 Branco -->													

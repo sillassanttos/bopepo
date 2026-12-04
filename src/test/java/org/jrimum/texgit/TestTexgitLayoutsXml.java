@@ -127,19 +127,14 @@ public class TestTexgitLayoutsXml {
         confereReleitura("LayoutItauCNAB400Retorno", "Trailler", trailler);
 
         Map<String, Object> envio = new LinkedHashMap<>();
-        envio.put("NumeroInscricao", 12345);
+        envio.put("NumeroInscricao", 12345L);
         envio.put("DacConta", 6);
         envio.put("InstrucaoAlegacao", 1);
         envio.put("NossoNumeroComDigito", 123);
         envio.put("NrCarteira", 9);
         envio.put("CepSacado", 1001000);
         envio.put("Prazo", 5);
-        // Só gravação: o layout de envio declara campos de texto longos como CHARACTER (ex.: Brancos1, de 4
-        // posições), que a leitura do texgit recusa. É um layout de remessa, feito para ser gravado.
-        IRecord registroEnvio = abreLayout("LayoutItauCNAB400Envio").createRecord("TransacaoTitulo");
-        envio.forEach(registroEnvio::setValue);
-        linha = registroEnvio.write();
-        assertEquals(400, linha.length());
+        linha =confereReleitura("LayoutItauCNAB400Envio", "TransacaoTitulo", envio);
         assertEquals("CodigoInscricao (valor fixo 02)", "02", linha.substring(1, 3));
         assertEquals("NumeroInscricao", "00000000012345", linha.substring(3, 17));
         assertTrue("CEP com zero à esquerda", linha.contains("01001000"));
@@ -174,6 +169,80 @@ public class TestTexgitLayoutsXml {
         FixedField<Long> campo = new FixedField<Long>(Long.valueOf(0), 14);
         campo.read(linha.substring(3, 17));
         assertEquals(Long.valueOf(11222333000181L), campo.getValue());
+    }
+
+    /**
+     * Campos de texto com mais de 1 posição estavam declarados como CHARACTER no envio do Itaú. A gravação
+     * passava, mas a leitura recusava ("String com mais de 1 character!"). Agora são STRING.
+     */
+    @Test
+    public void camposDeTextoDoEnvioDoItauVoltamNaLeitura() throws Exception {
+        Calendar calendario = Calendar.getInstance();
+        calendario.clear();
+        calendario.set(2026, Calendar.DECEMBER, 15);
+        Date data = calendario.getTime();
+
+        Map<String, Object> header = new LinkedHashMap<>();
+        header.put("Agencia", 1234);
+        header.put("Conta", 12345);
+        header.put("DacConta", 6);
+        header.put("NomeEmpresa", "EMPRESA DE DEMONSTRACAO");
+        header.put("DataGeracao", data);
+        header.put("NumeroSequencialRegistro", 1);
+        String linha = confereTextos("Header", header);
+        assertEquals("EMPRESA DE DEMONSTRACAO       ", linha.substring(46, 76));
+
+        Map<String, Object> titulo = new LinkedHashMap<>();
+        titulo.put("NumeroInscricao", 11222333000181L);
+        titulo.put("UsoDaEmpresa", "PEDIDO 123");
+        titulo.put("CodigoDeOcorrencia", 1);
+        titulo.put("NumeroDoDocumento", "DOC1");
+        titulo.put("Vencimento", data);
+        titulo.put("EspecieDeTitulo", "01");
+        titulo.put("Aceite", 'N');
+        titulo.put("Emissao", data);
+        titulo.put("Instrucao1", "05");
+        titulo.put("TipoInscricaoSacado", 1);
+        titulo.put("NumeroInscricaoSacado", 11144477735L);
+        titulo.put("NomeSacado", "CLIENTE DE DEMONSTRACAO");
+        titulo.put("LogradouroSacado", "RUA EXEMPLO 100");
+        titulo.put("BairroSacado", "CENTRO");
+        titulo.put("CepSacado", 1001000);
+        titulo.put("Cidade", "SAO PAULO");
+        titulo.put("Estado", "SP");
+        titulo.put("SacadorAvalista", "AVALISTA DE DEMONSTRACAO");
+        titulo.put("Prazo", 5);
+        titulo.put("NumeroSequencialRegistro", 2);
+        confereTextos("TransacaoTitulo", titulo);
+    }
+
+    /** Grava e relê um registro do envio do Itaú, comparando os textos sem os brancos de preenchimento. */
+    private static String confereTextos(String registro, Map<String, Object> valores) throws Exception {
+        String layout = "LayoutItauCNAB400Envio";
+        IRecord gravado = abreLayout(layout).createRecord(registro);
+        valores.forEach(gravado::setValue);
+        String linha = gravado.write();
+        assertEquals(layout + "/" + registro, 400, linha.length());
+
+        IFlatFile<IRecord> lido = abreLayout(layout);
+        lido.read(Arrays.asList(linha));
+        Collection<IRecord> registros = lido.getRecords(registro);
+        IRecord relido = registros != null && !registros.isEmpty()
+                ? registros.iterator().next()
+                : lido.getRecord(registro);
+        assertNotNull(layout + "/" + registro, relido);
+
+        for (Map.Entry<String, Object> campo : valores.entrySet()) {
+            String onde = layout + "/" + registro + "/" + campo.getKey();
+            Object esperado = campo.getValue();
+            Object obtido = relido.getValue(campo.getKey());
+            if (esperado instanceof String) {
+                assertEquals(onde, esperado, ((String) obtido).trim());
+            } else {
+                assertEquals(onde, esperado, obtido);
+            }
+        }
+        return linha;
     }
 
     private static IFlatFile<IRecord> abreLayout(String nome) throws Exception {
