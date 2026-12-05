@@ -55,7 +55,7 @@
 					<Field name="CodigoBanco" value="104" length="3" />
 					<Field name="LoteServico" value="0000" length="4" />
 					<Field name="Filler" value=" " length="9" />
-					<Field name="Empresa-TipoInscricao" type="INTEGER" length="1" />
+					<Field name="Empresa-TipoInscricao" type="INTEGER" length="1" padding="ZERO_LEFT" />
 					<Field name="Empresa-CPRF" length="14" padding="ZERO_LEFT" />
 					<Field name="Empresa-CodigoConvenio" length="20" />
 					<Field name="Empresa-AgenciaNumero" type="INTEGER" padding="ZERO_LEFT" length="5" />
@@ -66,7 +66,7 @@
 					<Field name="Empresa-Nome" length="30" />
 					<Field name="NomeBanco" length="30" />
 					<Field name="Filler2" value=" " length="10" />
-					<Field name="Arquivo-CodigoRetorno" type="INTEGER" value="2" length="1" />
+					<Field name="Arquivo-CodigoRetorno" type="INTEGER" value="2" length="1" padding="ZERO_LEFT" />
 					<Field name="Arquivo-GeracaoData" type="DATE"  format="DATE_DDMMYYYY" length="8" />
 					<Field name="Arquivo-GeracaoHora" length="6">
 						<Formatter type="DATE" format="hhmmss" />
