@@ -258,22 +258,18 @@
             <artifactId>core</artifactId>
             <version>3.5.4</version>
         </dependency>
-        <!--java 11 removed-->
+        <!-- JAXB (Jakarta XML Binding 4.0), usado pelo pacote texgit para ler os layouts CNAB em XML.
+             O Java 11 tirou o JAXB do JDK; a linha 4.0 roda no Java 11 e usa o pacote jakarta.xml.bind. -->
         <dependency>
-            <groupId>javax.xml.bind</groupId>
-            <artifactId>jaxb-api</artifactId>
-            <version>2.3.0</version>
-            <type>jar</type>
+            <groupId>jakarta.xml.bind</groupId>
+            <artifactId>jakarta.xml.bind-api</artifactId>
+            <version>4.0.5</version>
         </dependency>
         <dependency>
-            <groupId>com.sun.xml.bind</groupId>
-            <artifactId>jaxb-core</artifactId>
-            <version>2.3.0</version>
-        </dependency>
-        <dependency>
-            <groupId>com.sun.xml.bind</groupId>
-            <artifactId>jaxb-impl</artifactId>
-            <version>2.3.0</version>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+            <version>4.0.9</version>
+            <scope>runtime</scope>
         </dependency>
         <!-- Test -->
         <dependency>
