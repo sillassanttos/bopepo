@@ -35,7 +35,7 @@
 
 package org.jrimum.texgit;
 
-import javax.xml.bind.annotation.XmlEnum;
+import jakarta.xml.bind.annotation.XmlEnum;
 
 /**
  * 
