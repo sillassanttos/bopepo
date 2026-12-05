@@ -57,7 +57,7 @@
 					<Field name="CodigoOcorrencia" length="2" />
 					<Field name="NumeroDoDocumento" length="10" />
 					<Field name="Vencimento" length="6" type="DATE" format="DATE_DDMMYY" />
-					<Field name="Valor" type="BIGDECIMAL" length="13" format="DECIMAL_DD" />
+					<Field name="Valor" type="BIGDECIMAL" length="13" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="DadosIgnorados3" length="11" />
 					<Field name="Emissao" length="6" type="DATE" format="DATE_DDMMYY" />
 					<Field name="DadosIgnorados4" length="62" />
@@ -65,9 +65,9 @@
 					<Field name="IdentificacaoSacado" length="14" padding="ZERO_LEFT" />
 					<Field name="NomeSacado" length="40" />
 					<Field name="EnderecoSacado" length="40" />
+					<Field name="PrimeiraMensagem" length="12" />
 					<Field name="CEP-Prefixo" length="5" type="INTEGER" padding="ZERO_LEFT" />
 					<Field name="CEP-Sufixo" length="3" type="INTEGER" padding="ZERO_LEFT" />
-					<Field name="NomeSacado" length="40" />
 					<Field name="SacadorAvalista-CPRF" length="15" padding="ZERO_LEFT" />
 					<Field name="SacadorAvalista-Filler" length="2" />
 					<Field name="SacadorAvalista-Nome" length="43" />

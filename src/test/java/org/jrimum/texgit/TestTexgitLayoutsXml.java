@@ -18,7 +18,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import javax.xml.parsers.DocumentBuilderFactory;
+
 import org.junit.Test;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
 
 /**
  * Garante que os layouts XML do texgit continuam sendo lidos pelo JAXB (Jakarta XML Binding).
@@ -245,6 +250,120 @@ public class TestTexgitLayoutsXml {
         return linha;
     }
 
+    /**
+     * Em todos os layouts, grava um valor curto em cada campo numérico (sem valor fixo e de nome único no
+     * registro), confere que ele sai só com dígitos na sua posição e que volta na leitura. Campos numéricos sem
+     * {@code padding} saíam com espaços à direita ("1   "): os inteiros não voltavam na leitura e os decimais
+     * voltavam, mas fora do padrão CNAB.
+     */
+    @Test
+    public void camposNumericosDeTodosOsLayoutsVoltamNaLeitura() throws Exception {
+        File[] layouts = pastaDosLayouts().listFiles((dir, nome) -> nome.endsWith(".txg.xml"));
+        assertNotNull(layouts);
+        Arrays.sort(layouts);
+
+        DocumentBuilderFactory fabrica = DocumentBuilderFactory.newInstance();
+        List<String> falhas = new ArrayList<>();
+        int conferidos = 0;
+        for (File arquivo : layouts) {
+            String layout = arquivo.getName().replace(".txg.xml", "");
+            Document xml = fabrica.newDocumentBuilder().parse(arquivo);
+            NodeList registros = xml.getElementsByTagName("Record");
+            for (int r = 0; r < registros.getLength(); r++) {
+                Element registro = (Element) registros.item(r);
+                if (!"GroupOfRecords".equals(registro.getParentNode().getNodeName())) {
+                    continue; // registros aninhados não são criados diretamente
+                }
+                if (registro.getElementsByTagName("GroupOfInnerRecords").getLength() > 0) {
+                    continue; // a leitura espera a linha do registro filho logo em seguida
+                }
+                Map<String, int[]> posicoes = new LinkedHashMap<>();
+                Map<String, Object> valores = valoresNumericosCurtos(registro, posicoes);
+                if (valores.isEmpty()) {
+                    continue;
+                }
+                try {
+                    String linha = confereReleitura(layout, registro.getAttribute("name"), valores,
+                            tamanhoDaLinha(layout));
+                    for (Map.Entry<String, int[]> campo : posicoes.entrySet()) {
+                        int inicio = campo.getValue()[0];
+                        String gravado = linha.substring(inicio, inicio + campo.getValue()[1]);
+                        assertTrue(campo.getKey() + " gravado como [" + gravado + "]", gravado.matches("\\d+"));
+                    }
+                    conferidos += valores.size();
+                } catch (Exception | AssertionError e) {
+                    falhas.add(layout + "/" + registro.getAttribute("name") + ": " + causaRaiz(e));
+                }
+            }
+        }
+        assertEquals("Registros com campos numéricos gravados ou relidos errado: " + falhas, 0, falhas.size());
+        assertTrue("Poucos campos conferidos: " + conferidos, conferidos > 100);
+    }
+
+    private static String causaRaiz(Throwable e) {
+        Throwable causa = e;
+        while (causa.getCause() != null) {
+            causa = causa.getCause();
+        }
+        return causa == e ? e.toString() : e.getMessage() + " <- " + causa;
+    }
+
+    /** Tamanho da linha de cada layout: CNAB 240, Custódia 250, RedeCard 1024 e CNAB 400 nos demais. */
+    private static int tamanhoDaLinha(String layout) {
+        if (layout.startsWith("LayoutCEF") || layout.startsWith("LayoutCef")) {
+            return 240;
+        } else if (layout.contains("Custodia250")) {
+            return 250;
+        } else if (layout.contains("RedeCard")) {
+            return 1024;
+        }
+        return 400;
+    }
+
+    /**
+     * Um valor curto para cada campo numérico do registro que não tenha valor fixo nem nome repetido. Em
+     * {@code posicoes}, guarda o início (a partir de 0) e o tamanho de cada um desses campos na linha.
+     */
+    private static Map<String, Object> valoresNumericosCurtos(Element registro, Map<String, int[]> posicoes) {
+        Map<String, Integer> ocorrencias = new LinkedHashMap<>();
+        List<Element> campos = new ArrayList<>();
+        NodeList filhos = registro.getElementsByTagName("GroupOfFields").item(0).getChildNodes();
+        for (int i = 0; i < filhos.getLength(); i++) {
+            if (filhos.item(i) instanceof Element) {
+                Element campo = (Element) filhos.item(i);
+                campos.add(campo);
+                ocorrencias.merge(campo.getAttribute("name"), 1, Integer::sum);
+            }
+        }
+        Map<String, Object> valores = new LinkedHashMap<>();
+        int inicio = 0;
+        for (Element campo : campos) {
+            String nome = campo.getAttribute("name");
+            int tamanho = Integer.parseInt(campo.getAttribute("length"));
+            inicio += tamanho;
+            if (!"Field".equals(campo.getTagName()) || campo.hasAttribute("value") || ocorrencias.get(nome) > 1) {
+                continue;
+            }
+            switch (campo.getAttribute("type")) {
+                case "INTEGER":
+                    valores.put(nome, 1);
+                    posicoes.put(nome, new int[] { inicio - tamanho, tamanho });
+                    break;
+                case "LONG":
+                    valores.put(nome, 1L);
+                    posicoes.put(nome, new int[] { inicio - tamanho, tamanho });
+                    break;
+                case "BIGDECIMAL":
+                    valores.put(nome, BigDecimal.ONE); // sem casas: "1.00" num campo DECIMAL_D sairia "10.0"
+                    posicoes.put(nome, new int[] { inicio - tamanho, tamanho });
+                    break;
+                default:
+                    break;
+            }
+        }
+        return valores;
+    }
+
     private static IFlatFile<IRecord> abreLayout(String nome) throws Exception {
         try (InputStream xml = TestTexgitLayoutsXml.class
                 .getResourceAsStream("/layouts/" + nome + ".txg.xml")) {
@@ -255,10 +374,15 @@ public class TestTexgitLayoutsXml {
 
     private static String confereReleitura(String layout, String registro, Map<String, Object> valores)
             throws Exception {
+        return confereReleitura(layout, registro, valores, 400);
+    }
+
+    private static String confereReleitura(String layout, String registro, Map<String, Object> valores,
+            int tamanho) throws Exception {
         IRecord gravado = abreLayout(layout).createRecord(registro);
         valores.forEach(gravado::setValue);
         String linha = gravado.write();
-        assertEquals(layout + "/" + registro, 400, linha.length());
+        assertEquals(layout + "/" + registro, tamanho, linha.length());
 
         IFlatFile<IRecord> lido = abreLayout(layout);
         lido.read(Arrays.asList(linha));
