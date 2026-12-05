@@ -300,6 +300,49 @@ public class TestTexgitLayoutsXml {
         assertTrue("Poucos campos conferidos: " + conferidos, conferidos > 100);
     }
 
+    /**
+     * O valor decimal é gravado com as casas do formato do campo. Antes, um valor com mais casas saía com ponto
+     * ({@code 1.00} num campo de 1 casa gravava {@code "10.0"}). Casas a mais são arredondadas (HALF_UP).
+     */
+    @Test
+    public void decimalGravaComAsCasasDoFormato() throws Exception {
+        String layout = "layout_referencia_febraban_cnab_400";
+        Map<String, int[]> posicoes = new LinkedHashMap<>();
+        try (InputStream xml = TestTexgitLayoutsXml.class
+                .getResourceAsStream("/layouts/" + layout + ".txg.xml")) {
+            NodeList registros = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml)
+                    .getElementsByTagName("Record");
+            for (int r = 0; r < registros.getLength(); r++) {
+                Element registro = (Element) registros.item(r);
+                if ("DETAILS".equals(registro.getAttribute("name"))) {
+                    valoresNumericosCurtos(registro, posicoes);
+                }
+            }
+        }
+        int[] taxaIOF = posicoes.get("TaxaIOF"); // 5 posições, formato DECIMAL_D (1 casa)
+        assertNotNull(taxaIOF);
+
+        String[][] casos = {
+                { "1.00", "00010", "1.0" }, // casas a mais, sem perda
+                { "1.25", "00013", "1.3" }, // casas a mais, arredondadas
+                { "2", "00020", "2.0" }, // casas a menos
+                { "12.3", "00123", "12.3" }, // casas certas
+        };
+        for (String[] caso : casos) {
+            Map<String, Object> valores = new LinkedHashMap<>();
+            valores.put("TaxaIOF", new BigDecimal(caso[0]));
+            IRecord gravado = abreLayout(layout).createRecord("DETAILS");
+            valores.forEach(gravado::setValue);
+            String linha = gravado.write();
+            assertEquals(caso[0], caso[1], linha.substring(taxaIOF[0], taxaIOF[0] + taxaIOF[1]));
+
+            IFlatFile<IRecord> lido = abreLayout(layout);
+            lido.read(Arrays.asList(linha));
+            IRecord relido = lido.getRecords("DETAILS").iterator().next();
+            assertEquals(caso[0], 0, new BigDecimal(caso[2]).compareTo(relido.getValue("TaxaIOF")));
+        }
+    }
+
     private static String causaRaiz(Throwable e) {
         Throwable causa = e;
         while (causa.getCause() != null) {
@@ -354,7 +397,7 @@ public class TestTexgitLayoutsXml {
                     posicoes.put(nome, new int[] { inicio - tamanho, tamanho });
                     break;
                 case "BIGDECIMAL":
-                    valores.put(nome, BigDecimal.ONE); // sem casas: "1.00" num campo DECIMAL_D sairia "10.0"
+                    valores.put(nome, new BigDecimal("1.00")); // 2 casas: também cobre os campos de 1 casa
                     posicoes.put(nome, new int[] { inicio - tamanho, tamanho });
                     break;
                 default:
