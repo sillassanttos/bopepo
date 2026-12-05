@@ -53,7 +53,7 @@
 					<Field name="Filler1" length="8" padding="ZERO_LEFT" />
 					<Field name="NossoNumeroComDigito" length="12" /> 
 					<Field name="DadosIgnorados2" length="25" /> 
-					<Field name="Carteira" length="1" type="INTEGER" value="0" />
+					<Field name="Carteira" length="1" type="INTEGER" value="0" padding="ZERO_LEFT" />
 					<Field name="CodigoDeOcorrencia" length="2" type="INTEGER" value="0" padding="ZERO_LEFT" />
 					<Field name="DataDaOcorrencia" length="6" type="DATE" format="DATE_DDMMYY" padding="ZERO_LEFT" />
 					<Field name="NumeroDoDocumento" length="10" />

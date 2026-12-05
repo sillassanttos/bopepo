@@ -56,8 +56,8 @@
 					<Field name="Filler" length="3" />
 					<Field name="VariacaoCarteira" length="3" />
 					<Field name="Filler" length="1" />
-					<Field name="TaxaDesconto" length="5" type="BIGDECIMAL" format="DECIMAL_DD"   />
-					<Field name="TaxaIOF" length="5" type="BIGDECIMAL" format="DECIMAL_D" />
+					<Field name="TaxaDesconto" length="5" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="TaxaIOF" length="5" type="BIGDECIMAL" format="DECIMAL_D" padding="ZERO_LEFT" />
 					<Field name="Filler" length="1" />
 					<Field name="Carteira" length="2" />
 					<Field name="CodigoOcorrencia" length="2" type="INTEGER" value="0" padding="ZERO_LEFT" />
@@ -65,23 +65,23 @@
 					<Field name="SeuNumero" length="10" />
 					<Field name="Filler" length="20" />
 					<Field name="DataVencimento" length="6" type="DATE" format="DATE_DDMMYY" />
-					<Field name="ValorTitulo" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
+					<Field name="ValorTitulo" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="CodigoBanco" length="3" />
 					<Field name="Filler" length="4" />
 					<Field name="Filler" length="1" />
 					<Field name="Filler" length="2" />
 					<Field name="DataCredito" length="6"   />
-					<Field name="ValorTarifa" length="7" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorOutrasDespesas" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorJurosDesconto" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorIOF" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorAbatimento" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorDesconto" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorPago" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorJuros" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorOutrosCreditos" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
+					<Field name="ValorTarifa" length="7" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorOutrasDespesas" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorJurosDesconto" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorIOF" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorAbatimento" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorDesconto" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorPago" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorJuros" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorOutrosCreditos" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="Filler" length="13" />
-					<Field name="ValorLancamento" length="13" type="BIGDECIMAL" format="DECIMAL_DD"/>
+					<Field name="ValorLancamento" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="IndicativoDebitoCredito" length="1" />
 					<Field name="IndicadorValor" length="1" />
 					<Field name="Filler" length="12" />
@@ -105,8 +105,8 @@
 					<Field name="Filler" length="2" />
 					<Field name="CodigoBanco" length="3" />
 					<Field name="Filler" length="10" />
-					<Field name="QuantidadeTitulosEmCobranca" length="8" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorTotalTitulos" length="15" type="BIGDECIMAL" format="DECIMAL_DD" />
+					<Field name="QuantidadeTitulosEmCobranca" length="8" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorTotalTitulos" length="15" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="Filler" length="8" />
 					<Field name="Filler" length="10" />
 					<Field name="Filler" length="8" />

@@ -55,19 +55,19 @@
 					<Field name="Filler" length="7" />
 					<Field name="Filler" length="13" />
 					<Field name="DataVencimento" length="6" type="DATE" format="DATE_DDMMYY" />
-					<Field name="ValorTitulo" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
+					<Field name="ValorTitulo" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="CodigoBanco" length="3" />
 					<Field name="Filler" length="5" />
 					<Field name="Filler" length="2" />
-					<Field name="ValorDespesaCobranca" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorOutrasDespesas" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorJurosAtraso" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />	
-					<Field name="ValorMulta" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorAbatimento" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorDesconto" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorPago" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorJuros" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorOutrosCreditos" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />
+					<Field name="ValorDespesaCobranca" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorOutrasDespesas" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorJurosAtraso" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />	
+					<Field name="ValorMulta" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorAbatimento" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorDesconto" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorPago" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorJuros" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorOutrosCreditos" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="FormaCredito" length="1" />
 					<Field name="Filler" length="2" />
 					<Field name="DataCredito" length="6"  />
@@ -86,8 +86,8 @@
 					<Field name="CodigoBanco" length="3" />
 					<Field name="Filler" length="8" />
 					<Field name="Filler" length="2" />
-					<Field name="QuantidadeTitulosEmCobranca" length="8" type="BIGDECIMAL" format="DECIMAL_DD" />
-					<Field name="ValorTotalTitulos" length="14" type="BIGDECIMAL" format="DECIMAL_DD" />
+					<Field name="QuantidadeTitulosEmCobranca" length="8" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
+					<Field name="ValorTotalTitulos" length="14" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="Filler" length="18" />
 					<Field name="Filler" length="8" />
 					<Field name="Filler" length="14" />

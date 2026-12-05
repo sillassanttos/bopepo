@@ -47,7 +47,7 @@
 					<Field name="RazaoContaCorrenteDebito" length="5" value=" " />
 					<Field name="ContaCorrenteDebito" length="7" value=" " />
 					<Field name="DigitoContaCorrenteDebito" length="1" value=" "/>
-					<Field name="Zero" type="INTEGER" length="1" value="0"/>
+					<Field name="Zero" type="INTEGER" length="1" value="0" padding="ZERO_LEFT" />
 					<Field name="Carteira" type="INTEGER" length="3" padding="ZERO_LEFT"/>
 					<Field name="AgenciaCedente" type="INTEGER" length="5" padding="ZERO_LEFT"/>
 					<Field name="ContaCorrente" type="INTEGER" length="7" padding="ZERO_LEFT"/>

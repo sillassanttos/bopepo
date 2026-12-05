@@ -57,12 +57,12 @@
 					<Field name="DataDaOcorrencia" length="6" type="DATE" format="DATE_DDMMYY" />	
 					<Field name="Filler" length="30" />	
 					<Field name="DataVencimento" length="6" type="DATE" format="DATE_DDMMYY" />	
-					<Field name="ValorTitulo" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />	
+					<Field name="ValorTitulo" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />	
 					<Field name="CodigoBanco" length="3" />	
 					<Field name="Filler" length="5" />	
 					<Field name="Filler" length="2" />	
 					<Field name="Filler" length="78" />	
-					<Field name="ValorPago" length="13" type="BIGDECIMAL" format="DECIMAL_DD" />	
+					<Field name="ValorPago" length="13" type="BIGDECIMAL" format="DECIMAL_DD" padding="ZERO_LEFT" />	
 					<Field name="Filler" length="26" />	
 					<Field name="Filler" length="3" />	
 					<Field name="DataCredito" length="6" />	

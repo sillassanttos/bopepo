@@ -101,8 +101,8 @@
 					<Field name="OutrosRecebimentos" type="BIGDECIMAL" length="13" value="0" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="AbatimentoNaoAproveitadoPeloSacado" type="BIGDECIMAL" length="13" value="0" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="ValorDoLancamento" type="BIGDECIMAL" length="13" value="0" format="DECIMAL_DD" padding="ZERO_LEFT" />
-					<Field name="IndicativoDeLancamento" type="INTEGER" length="1" />
-					<Field name="IndicativoDeValor" type="INTEGER" length="1" />
+					<Field name="IndicativoDeLancamento" type="INTEGER" length="1" padding="ZERO_LEFT" />
+					<Field name="IndicativoDeValor" type="INTEGER" length="1" padding="ZERO_LEFT" />
 					<Field name="ValorDoAjuste" type="BIGDECIMAL" length="12" value="0" format="DECIMAL_DD" padding="ZERO_LEFT" />
 					<Field name="DadosIgnorados2" length="55" />
 					<Field name="Filler2" length="5" /> 
