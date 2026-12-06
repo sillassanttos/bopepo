@@ -34,6 +34,7 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.text.Format;
 import java.text.NumberFormat;
@@ -363,8 +364,11 @@ public class Field<G> implements org.jrimum.texgit.IField<G>, TextStream {
             	formatter = NumberFormat.getInstance();
             }
 
-            decimalValue = decimalValue.movePointRight(((DecimalFormat) formatter).getMaximumFractionDigits());
-            ret = decimalValue.toString();
+            // Ajusta as casas ao formato antes de tirar a vírgula: sem isso, 1.00 num campo de 1 casa saía "10.0".
+            // Casas a mais são arredondadas (HALF_UP); casas a menos são completadas com zeros.
+            int casas = ((DecimalFormat) formatter).getMaximumFractionDigits();
+            decimalValue = decimalValue.setScale(casas, RoundingMode.HALF_UP).movePointRight(casas);
+            ret = decimalValue.toPlainString();
         } else if (value instanceof Number && formatter != null) {
             ret = formatter.format(value);
         }
